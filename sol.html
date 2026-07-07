@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Solana — SOL/USDT — The Verdict Desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #000000;
+    --panel: #0F0F0F;
+    --panel-2: #181818;
+    --line: #322C18;
+    --gold: #0052FF;
+    --gold-bright: #3D7BFF;
+    --gold-dim: #1a3399;
+    --gold-glow: rgba(0,82,255,0.38);
+    --offwhite: #EDE8DA;
+    --muted: #8F8B7C;
+    --up: #6E8F5C;
+    --down: #A85340;
+    --display: 'Fraunces', serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--offwhite); font-family:var(--body); line-height:1.5; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  nav{display:flex; align-items:center; justify-content:space-between; padding:24px 32px; max-width:1180px; margin:0 auto; border-bottom:1px solid var(--line);}
+  .logo{font-family:var(--display); font-weight:700; font-size:20px; display:flex; align-items:center; gap:10px;}
+  .logo .mark{width:24px; height:24px; border:1.5px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; color:var(--gold); box-shadow:0 0 14px var(--gold-glow);}
+  .navlinks{display:flex; gap:32px; font-size:14px; color:var(--muted);}
+  .navlinks a:hover{color:var(--offwhite);}
+  .btn-gold{font-family:var(--mono); font-size:12.5px; font-weight:600; background:var(--gold); color:#F4F7FF; padding:10px 20px; border-radius:2px; border:none; cursor:pointer; box-shadow:0 0 20px var(--gold-glow);}
+  @media(max-width:820px){ .navlinks{display:none;} }
+
+  .breadcrumb{font-family:var(--mono); font-size:12px; color:var(--muted); padding:24px 0 0;}
+  .breadcrumb a:hover{color:var(--gold-bright);}
+
+  .coin-header{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; padding:20px 0 32px; border-bottom:1px solid var(--line);}
+  .coin-id{display:flex; align-items:baseline; gap:14px;}
+  .coin-id h1{font-family:var(--display); font-weight:700; font-size:38px;}
+  .coin-id .ticker{font-family:var(--mono); color:var(--muted); font-size:16px;}
+  .setup-tag{font-family:var(--mono); font-size:12px; color:var(--gold-bright); border:1px solid var(--gold-dim); padding:4px 12px; border-radius:20px; margin-top:10px; display:inline-block;}
+  .price-block{text-align:right;}
+  .price-block .price{font-family:var(--display); font-size:34px; font-weight:700;}
+  .price-block .change{font-family:var(--mono); font-size:14px;}
+  .change.up{color:var(--up);} .change.down{color:var(--down);}
+
+  .stat-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); margin:28px 0; border-radius:8px; overflow:hidden;}
+  @media(max-width:700px){ .stat-strip{grid-template-columns:1fr 1fr;} }
+  .stat-cell{background:var(--panel); padding:20px 22px;}
+  .stat-cell .num{font-family:var(--mono); font-size:19px; font-weight:600; color:var(--gold-bright);}
+  .stat-cell .lbl{font-family:var(--mono); font-size:10px; text-transform:uppercase; color:var(--muted); letter-spacing:0.5px; margin-top:4px;}
+
+  .grid-2{display:grid; grid-template-columns:1.5fr 1fr; gap:28px; margin-bottom:40px;}
+  @media(max-width:900px){ .grid-2{grid-template-columns:1fr;} }
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:28px;}
+  .panel h3{font-family:var(--display); font-size:19px; margin-bottom:16px;}
+  .panel-eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:1.2px; color:var(--gold); text-transform:uppercase; margin-bottom:8px;}
+
+  .chart-wrap{margin:16px 0;}
+  .chart-wrap svg{width:100%; height:auto; display:block;}
+
+  .writeup p{color:var(--offwhite); font-size:14.5px; margin-bottom:14px;}
+  .writeup p.muted-note{color:var(--muted); font-size:13px;}
+
+  .liq-row{display:flex; align-items:center; gap:14px; margin-bottom:12px; font-family:var(--mono); font-size:12px;}
+  .liq-row .lprice{width:66px; color:var(--muted); text-align:right;}
+  .liq-bar-track{flex:1; background:var(--panel-2); border-radius:3px; height:14px; overflow:hidden;}
+  .liq-bar-fill{height:100%; background:var(--gold);}
+  .liq-row.heavy .liq-bar-fill{background:var(--gold-bright);}
+
+  .related{margin-top:8px;}
+  .related-row{display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--line);}
+  .related-row:last-child{border-bottom:none;}
+  .related-row .rname{font-family:var(--display); font-size:15.5px;}
+  .related-row .rtag{font-family:var(--mono); font-size:11px; color:var(--gold-bright);}
+
+  footer{border-top:1px solid var(--line); padding:36px 0; margin-top:20px;}
+  .disclaimer{font-size:12px; color:var(--muted); max-width:640px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="mark">V</span>THE VERDICT DESK</div>
+  <div class="navlinks">
+    <a href="#">Setups</a>
+    <a href="#">Coins</a>
+    <a href="#">Reports</a>
+    <a href="#">News</a>
+  </div>
+  <button class="btn-gold">Get free access</button>
+</nav>
+
+<div class="wrap">
+  <div class="breadcrumb"><a href="index.html">All coins</a> / Solana</div>
+
+  <div class="coin-header">
+    <div class="coin-id">
+      <div>
+        <div style="display:flex; align-items:baseline; gap:14px;">
+          <h1>Solana</h1>
+          <span class="ticker">SOL/USDT</span>
+        </div>
+        <span class="setup-tag">Breakout setup</span>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price">$182.40</div>
+      <div class="change up">▲ 3.1% · 24h</div>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-cell"><div class="num">+0.014%</div><div class="lbl">Funding rate</div></div>
+    <div class="stat-cell"><div class="num">$780M</div><div class="lbl">Open interest</div></div>
+    <div class="stat-cell"><div class="num">2.4x avg</div><div class="lbl">24h volume</div></div>
+    <div class="stat-cell"><div class="num">$186.50</div><div class="lbl">Nearest liquidation cluster</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-eyebrow">Price action</div>
+      <h3>Range breakout in progress</h3>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="55" x2="560" y2="55" stroke="#322C18" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="0" y="46" font-family="IBM Plex Mono" font-size="10" fill="#8F8B7C">Resistance $184</text>
+          <line x1="0" y1="165" x2="560" y2="165" stroke="#322C18" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="0" y="180" font-family="IBM Plex Mono" font-size="10" fill="#8F8B7C">Support $164</text>
+          <polyline points="0,140 60,150 110,120 160,135 210,100 260,110 310,80 360,95 410,60 460,50 510,30 560,45"
+            fill="none" stroke="#FFC933" stroke-width="2.5"/>
+          <circle cx="560" cy="45" r="4.5" fill="#FFE066"/>
+        </svg>
+      </div>
+      <div class="writeup">
+        <p>SOL has pushed into the top of its four-day range with volume running well above average — the kind of move that often precedes a genuine breakout rather than a fakeout, though it hasn't closed above resistance yet.</p>
+        <p class="muted-note">Format example — not a live call.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-eyebrow">Liquidation levels</div>
+      <h3>Where leverage is stacked</h3>
+      <div class="liq-row heavy"><div class="lprice">$186.50</div><div class="liq-bar-track"><div class="liq-bar-fill" style="width:88%;"></div></div></div>
+      <div class="liq-row"><div class="lprice">$190.00</div><div class="liq-bar-track"><div class="liq-bar-fill" style="width:52%;"></div></div></div>
+      <div class="liq-row"><div class="lprice">$178.00</div><div class="liq-bar-track"><div class="liq-bar-fill" style="width:40%;"></div></div></div>
+      <div class="liq-row heavy"><div class="lprice">$172.00</div><div class="liq-bar-track"><div class="liq-bar-fill" style="width:70%;"></div></div></div>
+      <div class="liq-row"><div class="lprice">$164.00</div><div class="liq-bar-track"><div class="liq-bar-fill" style="width:34%;"></div></div></div>
+      <p class="muted-note" style="margin-top:14px; color:var(--muted); font-size:12.5px;">Brighter bars mark heavier clustering — price often gets pulled toward these levels.</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:40px;">
+    <div class="panel-eyebrow">Fundamentals, briefly</div>
+    <h3>What SOL actually is</h3>
+    <div class="writeup">
+      <p>A high-throughput layer-1 chain competing mainly on transaction speed and low fees, with the largest concentration of active DeFi and consumer-app activity outside Ethereum. Network uptime has been stable for several consecutive quarters after past outages.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-eyebrow">Also flagged today</div>
+    <h3>Related setups</h3>
+    <div class="related">
+      <div class="related-row"><span class="rname">BNB</span><span class="rtag">Liquidation squeeze</span></div>
+      <div class="related-row"><span class="rname">Dogecoin</span><span class="rtag">Volume spike</span></div>
+      <div class="related-row"><span class="rname">XRP</span><span class="rtag">Funding flip</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">The Verdict Desk publishes independent market commentary and technical analysis. Nothing here is financial advice. Crypto markets are volatile — do your own research before acting on anything you read here.</div>
+  </div>
+</footer>
+
+</body>
+</html>
